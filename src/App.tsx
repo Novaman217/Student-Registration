@@ -43,55 +43,65 @@ const App = () => {
         }));
     }
 
+
+    const inputStyle = "w-full border border-gray-300 px-3 py-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-cyan-300"
+
+
+
     return (
 
 
-        <div>
-            <form onSubmit={handleSubmit}>
+        <div className="min-h-screen bg-red-200 p-6">
+            <form onSubmit={handleSubmit}  className="max-w-md mx-auto bg-black p-6 rounded-lg shadow-md flex flex-col gap-4">
 
-                <h2 className="text-xl font-semibold text-gray-800">Student Registration</h2>
+                <h2 className="text-xl font-semibold text-cyan-800">Student Registration</h2>
+
                 <div>
                     <input
-
+                        className={inputStyle}
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="Student Name"
                     />
-
+                    {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
                 </div>
 
                 <div>
 
                     <input
-
+                        className={inputStyle}
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="Email Address"
                     />
-
+                    {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
                 </div>
 
-                <select name="course" value={formData.course} onChange={handleChange}>
-                    <option value="">Select a course</option>
-                    <option value="react">React</option>
-                    <option value="javascript">JavaScript</option>
+                <select className={inputStyle} name="course" value={formData.course} onChange={handleChange}>
+                    <option className="bg-black" value="">Select a course</option>
+                    <option className="bg-black" value="react">React</option>
+                    <option className="bg-black" value="javascript">JavaScript</option>
+                    <option className="bg-black" value="Python">Python</option>
+                    <option className="bg-black" value="typescript">TypeScript</option>
                 </select>
-                
+
                 <div>
 
-                <button className="bg-blue-500 text-white font-medium py-2 px-4 rounded hover:bg-blue-600 transition-colors" type="submit">
-                    Submit
-                </button>
+                    <button className="bg-blue-500 text-white font-medium py-2 px-4 rounded hover:bg-blue-600 transition-colors" type="submit">
+                        Submit
+                    </button>
                 </div>
 
-                <div>
+                <div className="max-w-4xl mx-auto flex flex-wrap gap-4 mt-8">
                     {entries.map((entry, index) => (
-                        <div key={index}>
-                            <p>{entry.name}</p>
-                            <p>{entry.email}</p>
-                            <p>{entry.course}</p>
+                        <div key={index} className="relative w-60 bg-white border border-gray-200 p-4 rounded-lg shadow-sm">
+
+
+                            <p className="font-semibold text-gray-800 pr-6">{entry.name}</p>
+                            <p className="text-sm text-gray-600">{entry.email}</p>
+                            <p className="inline-block mt-2 text-xs font-medium bg-stone-300 text-blue-800 px-2 py-1 rounded capitalize">{entry.course}</p>
                         </div>
                     ))}
                 </div>
